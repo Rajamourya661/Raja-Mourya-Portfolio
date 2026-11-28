@@ -178,8 +178,8 @@ export default function InteractiveTerminal() {
   }
 
   return (
-    <section id="terminal" className="py-16 md:py-20 border-t border-slate-800/80 bg-slate-950/60 relative">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div id="terminal" className="relative">
+      <div className="w-full">
         
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-8">
@@ -324,6 +324,6 @@ export default function InteractiveTerminal() {
         </div>
 
       </div>
-    </section>
+    </div>
   )
 }
