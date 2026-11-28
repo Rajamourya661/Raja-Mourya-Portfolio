@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { FaBars, FaTimes, FaGithub, FaLinkedinIn } from 'react-icons/fa'
+import { FaBars, FaTimes } from 'react-icons/fa'
 import { FiDownload, FiMail } from 'react-icons/fi'
 import profile from '@/data/profile.json'
 
@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
   { label: 'Achievements', href: '#achievements' },
-  { label: 'Certifications', href: '#certs' },
+  { label: 'Certifications', href: '#certifications' },
   { label: 'Skills', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -63,7 +63,7 @@ export default function Navbar() {
               {profile.name.full}
             </span>
             <span className="text-[11px] text-cyan-400/90 font-mono flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               {profile.roles.short}
             </span>
           </div>

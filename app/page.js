@@ -2,7 +2,12 @@
 
 import Navbar from '@/components/ui/Navbar'
 import HeroSection from '@/components/sections/HeroSection'
-import DashboardTabs from '@/components/dashboard/DashboardTabs'
+import InteractiveTerminal from '@/components/sections/InteractiveTerminal'
+import ProjectsSection from '@/components/sections/ProjectsSection'
+import WorkExperienceSection from '@/components/sections/WorkExperienceSection'
+import AchievementsSection from '@/components/sections/AchievementsSection'
+import CertificationsSection from '@/components/sections/CertificationsSection'
+import AboutSection from '@/components/sections/AboutSection'
 import ContactFooterSection from '@/components/sections/ContactFooterSection'
 
 export default function Home() {
@@ -11,7 +16,12 @@ export default function Home() {
       <Navbar />
       <main className="flex-grow">
         <HeroSection />
-        <DashboardTabs />
+        <InteractiveTerminal />
+        <ProjectsSection />
+        <WorkExperienceSection />
+        <AchievementsSection />
+        <CertificationsSection />
+        <AboutSection />
       </main>
       <ContactFooterSection />
     </div>
