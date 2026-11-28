@@ -1,162 +1,87 @@
 'use client'
 
-import { useEffect, useRef, useState, Fragment } from 'react'
-import Image from 'next/image'
-import dynamic from 'next/dynamic'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
-import { FiArrowUpRight, FiTarget, FiShield, FiDownload } from 'react-icons/fi'
-import { gsap } from '@/lib/gsap'
-
+import { FiArrowUpRight, FiTarget, FiShield, FiDownload, FiMail, FiMapPin, FiAward, FiCheckCircle } from 'react-icons/fi'
 import profile from '@/data/profile.json'
-import content from '@/data/content.json'
-import styles from '@/styles/sections/HeroSection.module.css'
 
-const HeroBackground = dynamic(() => import('@/components/three/HeroBackground'), { ssr: false })
-
-const SOCIAL_ICON_MAP = { GitHub: FaGithub, LinkedIn: FaLinkedinIn, TryHackMe: FiTarget, HackTheBox: FiShield }
-const SIDEBAR_LABELS  = ['GitHub', 'LinkedIn', 'TryHackMe', 'HackTheBox']
-
-function splitTagline(text, highlight) {
-  if (!highlight) return [text]
-  const parts = text.split(highlight)
-  return parts.reduce((acc, part, i) => {
-    acc.push(part)
-    if (i < parts.length - 1) {
-      acc.push(<span key={i} className={styles.taglineAccent}>{highlight}</span>)
-    }
-    return acc
-  }, [])
+const SOCIAL_ICON_MAP = {
+  GitHub: FaGithub,
+  LinkedIn: FaLinkedinIn,
+  TryHackMe: FiTarget,
+  HackTheBox: FiShield,
 }
 
 export default function HeroSection() {
-  const [isMobile, setIsMobile] = useState(false)
-
-  useEffect(() => {
-    setIsMobile(window.matchMedia('(max-width: 767px)').matches)
-  }, [])
-
-  const sectionRef     = useRef(null)
-  const greetRef       = useRef(null)
-  const roleRef        = useRef(null)
-  const firstName      = useRef(null)
-  const lastName       = useRef(null)
-  const photoRef       = useRef(null)
-  const pillsRef       = useRef(null)
-  const ctaBtnRef      = useRef(null)
-  const statsRef       = useRef(null)
-  const taglineCardRef = useRef(null)
-  const availCardRef   = useRef(null)
-  const dashCardRef    = useRef(null)
-  const socialRef      = useRef(null)
-
-  function handleViewProjects() {
-    const scroller = document.querySelector('main')
-    if (scroller) {
-      gsap.to(scroller, { scrollTop: 3 * window.innerHeight, duration: 1.0, ease: 'power3.inOut' })
-    }
-  }
-
-  useEffect(() => {
-    const section = sectionRef.current
-    if (!section) return
-
-    const fadeY = [
-      greetRef.current, roleRef.current,
-      firstName.current, lastName.current,
-      pillsRef.current, ctaBtnRef.current, statsRef.current,
-    ].filter(Boolean)
-
-    const fadeX = [taglineCardRef.current, availCardRef.current, dashCardRef.current].filter(Boolean)
-
-    gsap.set(fadeY, { opacity: 0, y: 30 })
-    gsap.set(fadeX, { opacity: 0, x: 20 })
-    if (photoRef.current)  gsap.set(photoRef.current,  { opacity: 0, x: 80 })
-    if (socialRef.current) gsap.set(socialRef.current, { opacity: 0, x: -20 })
-
-    const tl = gsap.timeline({ paused: true })
-    tl.to(greetRef.current,       { opacity: 1, y: 0, duration: 0.5,  ease: 'power2.out' })
-      .to(roleRef.current,        { opacity: 1, y: 0, duration: 0.5,  ease: 'power2.out' }, '-=0.3')
-      .to(firstName.current,      { opacity: 1, y: 0, duration: 0.6,  ease: 'power2.out' }, '-=0.2')
-      .to(lastName.current,       { opacity: 1, y: 0, duration: 0.6,  ease: 'power2.out' }, '-=0.4')
-      .to(photoRef.current,       { opacity: 1, x: 0, duration: 0.7,  ease: 'power2.out' }, '-=0.5')
-      .to(pillsRef.current,       { opacity: 1, y: 0, duration: 0.5,  ease: 'power2.out' }, '-=0.3')
-      .to(ctaBtnRef.current,      { opacity: 1, y: 0, duration: 0.4,  ease: 'power2.out' }, '-=0.2')
-      .to(statsRef.current,       { opacity: 1, y: 0, duration: 0.5,  ease: 'power2.out' }, '-=0.2')
-      .to(taglineCardRef.current, { opacity: 1, x: 0, duration: 0.5,  ease: 'power2.out' }, '-=0.5')
-      .to(availCardRef.current,   { opacity: 1, x: 0, duration: 0.5,  ease: 'power2.out' }, '-=0.3')
-      .to(dashCardRef.current,    { opacity: 1, x: 0, duration: 0.5,  ease: 'power2.out' }, '-=0.3')
-      .to(socialRef.current,      { opacity: 1, x: 0, duration: 0.5,  ease: 'power2.out' }, '-=0.4')
-
-    const observer = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { tl.play(); observer.disconnect() } },
-      { threshold: 0.3 },
-    )
-    observer.observe(section)
-    return () => { observer.disconnect(); tl.kill() }
-  }, [])
-
-  const sidebarSocials = SIDEBAR_LABELS
-    .map(label => profile.socials.find(s => s.label === label))
-    .filter(Boolean)
-
   return (
-    <section ref={sectionRef} className={styles.section}>
+    <section id="hero" className="relative pt-32 pb-20 md:pt-44 md:pb-28 overflow-hidden">
+      {/* Background Cyber Glows */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-cyan-600/10 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
 
-      {!isMobile && <HeroBackground />}
-
-      {/* Photo */}
-      <div ref={photoRef} className={styles.photo}>
-        <Image
-          src="/assets/about.png" alt={profile.name.full}
-          fill priority quality={100}
-          sizes="(min-width: 768px) 55vw, 100vw"
-          className={styles.photoImg}
-        />
-      </div>
-
-
-
-      {/* Left Content Column */}
-      <div className={styles.content}>
-
-        {/* Greeting */}
-        <div className={styles.greeting}>
-          <p ref={greetRef} className={styles.greetText}>{"Hi, I'm"}</p>
-          <p ref={roleRef}  className={styles.roleText}>{profile.roles.short}</p>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
+        
+        {/* Availability Badge */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-xs font-mono text-cyan-400 mb-8 shadow-lg shadow-cyan-950/20">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span>Available Worldwide for Freelance VAPT &amp; Security Audits</span>
+          <span className="text-slate-600">|</span>
+          <span className="flex items-center gap-1 text-slate-300">
+            <FiMapPin size={12} className="text-cyan-400" />
+            {profile.location.based}
+          </span>
         </div>
 
-        {/* Stacked Name */}
-        <div className={styles.nameBlock}>
-          <p ref={firstName} className={styles.name}>{profile.name.first}</p>
-          <p ref={lastName}  className={styles.name}>{profile.name.last}</p>
+        {/* Small Intro */}
+        <p className="text-slate-400 text-sm md:text-base font-mono mb-3 tracking-wide">
+          HELLO, I AM
+        </p>
+
+        {/* Main Name */}
+        <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-slate-100 tracking-tight leading-[1.1] mb-5">
+          {profile.name.first} <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500">{profile.name.last}</span>
+        </h1>
+
+        {/* Role Subhead */}
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-slate-300 mb-6 max-w-3xl">
+          {profile.roles.detailed}
+        </h2>
+
+        {/* Bio summary */}
+        <p className="text-slate-400 text-base md:text-lg leading-relaxed max-w-3xl mb-10 text-center">
+          Specializing in Vulnerability Assessment and Penetration Testing (VAPT), Digital Forensics (DFIR), and Web Application Security. Experienced in practical engagements with the Cyber Crime Police Station and Vadodara Cyber Cell, focused on chaining real-world attack vectors and providing validated PoCs.
+        </p>
+
+        {/* Primary CTA Buttons */}
+        <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
+          <a
+            href="#projects"
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 hover:shadow-[0_0_25px_rgba(6,182,212,0.4)] transition-all"
+          >
+            View Projects &amp; Labs
+            <FiArrowUpRight size={16} />
+          </a>
+
+          <a
+            href="/assets/Raja_Mourya_Cybersecurity_Resume.pdf"
+            download="Raja_Mourya_Cybersecurity_Resume.pdf"
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-500/50 text-slate-200 font-semibold text-sm hover:bg-slate-800 transition-all shadow-md"
+          >
+            <FiDownload size={15} />
+            Download Resume (CV)
+          </a>
+
+          <a
+            href="#contact"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-slate-300 hover:text-cyan-400 font-semibold text-sm transition-colors border border-slate-800 hover:border-slate-700 bg-slate-950/60"
+          >
+            <FiMail size={15} />
+            Get in Touch
+          </a>
         </div>
 
-        {/* Tag Pills */}
-        <div ref={pillsRef} className={styles.pills}>
-          {content.hero.pills.map((tag, i) => (
-            <Fragment key={tag}>
-              <span className={styles.pill}>{tag}</span>
-              {i < content.hero.pills.length - 1 && (
-                <span className={styles.pillDot} aria-hidden="true" />
-              )}
-            </Fragment>
-          ))}
-        </div>
-
-        {/* CTA Buttons */}
-        <div ref={ctaBtnRef} className={styles.ctaBtns}>
-          <button type="button" className={styles.viewBtn} onClick={handleViewProjects}>
-            View Projects <FiArrowUpRight />
-          </button>
-          <a href="/assets/Raja_Mourya_Cybersecurity_Resume.pdf" download="Raja_Mourya_Cybersecurity_Resume.pdf" className={styles.cvBtn}>
-  <FiDownload size={14} aria-hidden="true" /> Download CV
-</a>
-          
-        </div>
-
-        {/* Horizontal Social Icons */}
-        <div className={styles.socialRow}>
-          {sidebarSocials.map(social => {
+        {/* Social Profiles Row */}
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-14">
+          {profile.socials.map((social) => {
             const Icon = SOCIAL_ICON_MAP[social.label]
             if (!Icon) return null
             return (
@@ -165,59 +90,39 @@ export default function HeroSection() {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.socialRowLink}
-                aria-label={social.label}
-                title={social.label}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 hover:bg-slate-800/90 text-slate-300 hover:text-cyan-400 transition-all text-xs font-mono"
               >
-                <Icon size={18} />
+                <Icon size={15} />
+                <span>{social.label}</span>
               </a>
             )
           })}
         </div>
 
-        {/* Stats Row */}
-        <div ref={statsRef} className={styles.stats}>
-          {[...profile.stats.slice(0, 2), content.hero.specialistStat].map(s => (
-            <div key={s.label} className={styles.statCard}>
-              <span className={styles.statValue}>{s.value}</span>
-              <span className={styles.statLabel}>{s.label}</span>
-            </div>
-          ))}
+        {/* Key Metrics / Highlights Bar */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl">
+          <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 text-center backdrop-blur-sm hover:border-cyan-500/30 transition-all">
+            <div className="text-2xl sm:text-3xl font-extrabold text-cyan-400 mb-1">Top 1%</div>
+            <div className="text-xs text-slate-400 font-mono">TryHackMe Global</div>
+          </div>
+
+          <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 text-center backdrop-blur-sm hover:border-cyan-500/30 transition-all">
+            <div className="text-2xl sm:text-3xl font-extrabold text-cyan-400 mb-1">Top 3%</div>
+            <div className="text-xs text-slate-400 font-mono">HackTheBox Global</div>
+          </div>
+
+          <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 text-center backdrop-blur-sm hover:border-cyan-500/30 transition-all">
+            <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400 mb-1">Finalist</div>
+            <div className="text-xs text-slate-400 font-mono">India Innovates 2026</div>
+          </div>
+
+          <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 text-center backdrop-blur-sm hover:border-cyan-500/30 transition-all">
+            <div className="text-2xl sm:text-3xl font-extrabold text-sky-400 mb-1">Cyber Cell</div>
+            <div className="text-xs text-slate-400 font-mono">Gov &amp; Law Enforcement</div>
+          </div>
         </div>
 
       </div>
-
-      {/* Tagline + Availability Cards */}
-      <div className={styles.cardsCol}>
-        <div ref={taglineCardRef} className={styles.taglineCard}>
-          <p className={styles.taglineText}>
-            {splitTagline(profile.tagline, content.hero.taglineHighlight)}
-          </p>
-          <p className={styles.freelanceNote}>{content.hero.freelanceNote}</p>
-        </div>
-
-        {profile.available && (
-          <div ref={availCardRef} className={styles.availCard}>
-            <div className={styles.availHeader}>
-              <span className={styles.availDot} />
-              <span className={styles.availStatus}>{content.hero.availableLabel}</span>
-            </div>
-            <p className={styles.locationLine}>Based in {profile.location.based}</p>
-            <p className={styles.locationLine}>Available {profile.location.availability}</p>
-          </div>
-        )}
-
-        <div ref={dashCardRef} className={styles.dashCard}>
-          <div className={styles.dashHeader}>Exec Briefing</div>
-          <div className={styles.dashList}>
-            <span className={styles.dashItem}><strong>Target:</strong> VAPT / AppSec</span>
-            <span className={styles.dashItem}><strong>Core:</strong> Burp, Kali, AD, Python</span>
-            <span className={styles.dashItem}><strong>Exp:</strong> Gov Cyber Cell VAPT</span>
-            <span className={styles.dashItem}><strong>Extra:</strong> Published Researcher</span>
-          </div>
-        </div>
-      </div>
-
     </section>
   )
 }

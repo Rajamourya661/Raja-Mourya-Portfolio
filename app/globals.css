@@ -2,49 +2,41 @@
 
 /* ─── Brand tokens ─────────────────────────────────────── */
 :root {
-  /* Deep Ocean Theme */
-  --hero-start: #0f172a;
-  --hero-mid:   #1e3a8a;
-  --hero-end:   #0891b2;
+  /* Deep Cyber Palette */
+  --hero-start: #020617;
+  --hero-mid:   #090d16;
+  --hero-end:   #0f172a;
 
-  /* Accent */
+  /* Cyber Cyan / Emerald Accents */
   --accent:       #06b6d4;
   --accent-hover: #22d3ee;
+  --accent-glow:  rgba(6, 182, 212, 0.15);
 
   /* Text */
   --text-primary: #f8fafc;
   --text-muted:   #94a3b8;
-  --text-on-dark: #f8fafc;
+  --text-dim:     #64748b;
 
   /* Surfaces */
-  --surface-white: #020617;
-  --surface-black: #000000;
-  --surface-amber: #0f172a;
+  --surface-card:  rgba(15, 23, 42, 0.7);
+  --surface-border: rgba(51, 65, 85, 0.4);
+  --surface-hover: rgba(30, 41, 59, 0.8);
 
   /* Status */
   --status-available: #22c55e;
-
-  /* Text dark token */
-  --text-dark: #f8fafc;
 
   /* Navbar */
   --navbar-text:    #f8fafc;
   --email-btn-bg:   #06b6d4;
   --email-btn-text: #ffffff;
 
-  /* Type scale */
-  --hero-name-size: clamp(4.5rem, 13vw, 12rem);
-  --text-body:  clamp(0.9rem, 1.2vw, 1.05rem);
-  --text-small: 0.72rem;
-  --hero-role-size: clamp(0.75rem, 1.2vw, 0.875rem);
-
-  /* ─── shadcn var bridge (maps to brand tokens) ── */
-  --background:   var(--surface-white);
-  --foreground:   var(--text-primary);
-  --primary:      var(--text-primary);
-  --primary-foreground: var(--surface-white);
+  /* ─── shadcn var bridge ── */
+  --background:   #020617;
+  --foreground:   #f8fafc;
+  --primary:      #06b6d4;
+  --primary-foreground: #020617;
   --ring:         var(--accent);
-  --radius:       9999px;
+  --radius:       0.75rem;
 }
 
 @theme inline {
@@ -55,27 +47,74 @@
 }
 
 /* ─── Base ──────────────────────────────────────────────── */
-html, body {
-  height: 100%;
-  overflow: hidden;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
-  background: var(--background);
-  color:      var(--foreground);
-  font-family: var(--font-geist-sans), Arial, sans-serif;
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
-/* ─── Hide scrollbar ─────────────────────────────────────── */
-main::-webkit-scrollbar { display: none; }
-main { scrollbar-width: none; -ms-overflow-style: none; }
+/* ─── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
 
-@media (max-width: 767px) {
-  :root {
-    --hero-name-size: clamp(3rem, 10vw, 5rem);
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* ─── Utility classes ───────────────────────────────────── */
+.cyber-card {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(51, 65, 85, 0.4);
+  backdrop-filter: blur(12px);
+  border-radius: 1rem;
+  transition: all 0.25s ease-in-out;
+}
+
+.cyber-card:hover {
+  border-color: rgba(6, 182, 212, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.15);
+}
+
+.cyber-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: rgba(6, 182, 212, 0.1);
+  color: #38bdf8;
+  border: 1px solid rgba(6, 182, 212, 0.25);
+}
+
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .section-container {
+    padding: 3.5rem 1rem;
   }
-
-  /* Override inline 100vh - Chrome mobile toolbar hides bottom content */
-  html, body { height: 100svh !important; }
-  main { height: 100svh !important; }
 }

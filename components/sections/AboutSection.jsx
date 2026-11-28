@@ -1,183 +1,143 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
-import { gsap } from '@/lib/gsap'
-import { FaGithub, FaLinkedinIn, FaMedium, FaInstagram, FaYoutube } from 'react-icons/fa'
-import { FiTarget, FiShield } from 'react-icons/fi'
+import { FiShield, FiCrosshair, FiCpu, FiCheck, FiTerminal } from 'react-icons/fi'
 import profile from '@/data/profile.json'
-import styles from '@/styles/sections/AboutSection.module.css'
 
-const BIO        = profile.bio
-const WHO_ITEMS  = profile.skills
-const PHILOSOPHY = profile.philosophy || []
-
-const ICON_MAP = {
-  GitHub: FaGithub,
-  LinkedIn: FaLinkedinIn,
-  Medium: FaMedium,
-  Instagram: FaInstagram,
-  YouTube: FaYoutube,
-  TryHackMe: FiTarget,
-  HackTheBox: FiShield,
-}
-
-const SOCIALS = profile.socials
-  .map(s => ({ Icon: ICON_MAP[s.label], href: s.href, label: s.label }))
-  .filter(s => s.Icon)
+const SKILL_CATEGORIES = [
+  {
+    title: 'Offensive Security & VAPT',
+    icon: FiCrosshair,
+    skills: [
+      'Web Application Penetration Testing',
+      'OWASP Top 10 Vulnerabilities',
+      'Active Directory Exploitation',
+      'Reconnaissance & OSINT',
+      'API Security Testing',
+      'Privilege Escalation',
+      'Network Security Audits',
+    ],
+  },
+  {
+    title: 'Digital Forensics & Incident Response',
+    icon: FiShield,
+    skills: [
+      'Digital Evidence Acquisition',
+      'Memory & Disk Forensics',
+      'Malware Behavior Analysis',
+      'Cyber Fraud Investigation',
+      'Chain of Custody Maintenance',
+      'Log Analysis & SIEM',
+      'Forensic Report Writing',
+    ],
+  },
+  {
+    title: 'Security Tools & Platforms',
+    icon: FiTerminal,
+    skills: [
+      'Burp Suite Professional',
+      'Kali Linux',
+      'Nmap & Wireshark',
+      'Metasploit Framework',
+      'Autopsy & FTK Imager',
+      'BloodHound & PowerView',
+      'Volatility Framework',
+      'OWASP ZAP',
+    ],
+  },
+  {
+    title: 'Development & AI Security',
+    icon: FiCpu,
+    skills: [
+      'Python Scripting',
+      'FastAPI & REST APIs',
+      'AI/Deepfake Detection',
+      'PyTorch & Machine Learning',
+      'Docker & Containerization',
+      'Bash Automation',
+      'Secure Code Review',
+    ],
+  },
+]
 
 export default function AboutSection() {
-  const sectionRef  = useRef(null)
-  const photoRef    = useRef(null)
-  const contentRef  = useRef(null)
-  const socialsRef  = useRef(null)
-  const philGridRef = useRef(null)
-  const intervalRef = useRef(null)
-
-  const [typed, setTyped] = useState(0)
-  const [done,  setDone]  = useState(false)
-
-  useEffect(() => {
-    const section = sectionRef.current
-    if (!section) return
-
-    const scroller = document.querySelector('main')
-    if (!scroller) return
-
-    let isActive = false
-
-    function resetAnim() {
-      clearInterval(intervalRef.current)
-      gsap.killTweensOf(photoRef.current)
-      gsap.killTweensOf(contentRef.current)
-      if (philGridRef.current) gsap.killTweensOf(philGridRef.current.children)
-      const socialIcons = socialsRef.current?.querySelectorAll('a') ?? []
-      gsap.killTweensOf(socialIcons)
-      gsap.set(photoRef.current,   { opacity: 0, x: -50 })
-      gsap.set(contentRef.current, { opacity: 0, y:  40 })
-      if (philGridRef.current) gsap.set(philGridRef.current.children, { opacity: 0, y: 20 })
-      gsap.set(socialIcons, { opacity: 0, y: 20 })
-      setTyped(0)
-      setDone(false)
-    }
-
-    function playAnim() {
-      resetAnim()
-      gsap.to(photoRef.current,   { opacity: 1, x: 0, duration: 0.9, ease: 'power3.out' })
-      gsap.to(contentRef.current, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', delay: 0.15 })
-      const socialIcons = socialsRef.current?.querySelectorAll('a') ?? []
-      gsap.to(socialIcons, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.1, delay: 0.5 })
-
-      let i = 0
-      intervalRef.current = setInterval(() => {
-        i = Math.min(i + 6, BIO.length)
-        setTyped(i)
-        if (i >= BIO.length) {
-          clearInterval(intervalRef.current)
-          setDone(true)
-          if (philGridRef.current) {
-            gsap.to(philGridRef.current, { opacity: 1, duration: 0.1 })
-            gsap.to(philGridRef.current.children, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out' })
-          }
-        }
-      }, 16)
-    }
-
-    resetAnim()
-
-    let hasPlayed = false
-
-    function onScroll() {
-      const inRange = Math.abs(scroller.scrollTop - section.offsetTop) < window.innerHeight * 0.5
-      if (inRange && !isActive && !hasPlayed)  { isActive = true; hasPlayed = true; playAnim() }
-      if (!inRange && isActive)  { isActive = false }
-    }
-
-    scroller.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      clearInterval(intervalRef.current)
-      scroller.removeEventListener('scroll', onScroll)
-    }
-  }, [])
-
   return (
-    <section ref={sectionRef} className={styles.section}>
-
-      {/* ── Left: photo + signature + socials ───────── */}
-      <div ref={photoRef} className={styles.photoCol}>
-        <div className={styles.photoWrap}>
-          <div className={styles.photoFrame} data-about-photo>
-            <Image
-              src="/assets/about.png"
-              alt={profile.name.full}
-              fill
-              quality={100}
-              sizes="(min-width: 768px) 30vw, 100vw"
-              className={styles.photoImg}
-            />
+    <section id="about" className="py-20 md:py-28 border-t border-slate-800/80 bg-slate-950/40 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Section Header */}
+        <div className="max-w-3xl mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-xs font-mono text-cyan-400 mb-3">
+            About Me
           </div>
-        </div>
-
-        {/* Social icons */}
-        <div ref={socialsRef} className={styles.socials}>
-          {SOCIALS.map(({ Icon, href, label }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className={styles.socialLink}
-            >
-              <Icon />
-            </a>
-          ))}
-        </div>
-      </div>
-
-      {/* ── Right: content ───────────────────────────── */}
-      <div ref={contentRef} className={styles.content}>
-
-        {/* Who I Am - label + infinite marquee */}
-        <p className={styles.whoLabel}>Who I Am</p>
-        <div className={styles.marqueeWrap}>
-          <div className={styles.marqueeTrack}>
-            {[...WHO_ITEMS, ...WHO_ITEMS].map((item, i) => (
-              <span key={i} className={styles.marqueeItem}>
-                {item}
-                <span className={styles.marqueeDot}>·</span>
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Bio text - typewriter: all chars always in DOM, only color changes */}
-        <div className={styles.bioWrap}>
-          <p className={styles.bio}>
-            {BIO.split('').map((char, i) => (
-              <span
-                key={i}
-                className={
-                  i < typed
-                    ? (i === typed - 1 && !done ? styles.lastTyped : styles.typed)
-                    : styles.untyped
-                }
-              >
-                {char}
-              </span>
-            ))}
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight mb-4">
+            Practical Security, Manual Validation &amp; Real-World Defense
+          </h2>
+          <p className="text-slate-400 text-base md:text-lg leading-relaxed">
+            {profile.bio}
           </p>
         </div>
 
-        {/* How I Think About Security */}
-        {PHILOSOPHY.length > 0 && (
-          <div ref={philGridRef} className={styles.philGrid}>
-            {PHILOSOPHY.map((item, i) => (
-              <div key={i} className={styles.philCard}>
-                <h3 className={styles.philTitle}>{item.title}</h3>
-                <p className={styles.philText}>{item.text}</p>
-              </div>
-            ))}
+        {/* Skills Grid */}
+        <div id="skills" className="pt-4 mb-20">
+          <h3 className="text-xl sm:text-2xl font-bold text-slate-200 mb-8 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-cyan-400" />
+            Core Competencies &amp; Technical Arsenal
+          </h3>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {SKILL_CATEGORIES.map((category) => {
+              const Icon = category.icon
+              return (
+                <div
+                  key={category.title}
+                  className="bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-cyan-950/30 flex flex-col"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4">
+                    <Icon size={20} />
+                  </div>
+                  <h4 className="text-base font-bold text-slate-200 mb-4">
+                    {category.title}
+                  </h4>
+                  <ul className="space-y-2 mt-auto">
+                    {category.skills.map((skill) => (
+                      <li key={skill} className="flex items-start gap-2 text-xs text-slate-400 leading-normal">
+                        <FiCheck className="text-cyan-400 mt-0.5 shrink-0" size={13} />
+                        <span>{skill}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Security Philosophy */}
+        {profile.philosophy && profile.philosophy.length > 0 && (
+          <div>
+            <h3 className="text-xl sm:text-2xl font-bold text-slate-200 mb-8 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-cyan-400" />
+              Security Philosophy &amp; Methodology
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {profile.philosophy.map((item, idx) => (
+                <div
+                  key={item.title}
+                  className="bg-slate-900/50 border border-slate-800/80 rounded-2xl p-6 relative overflow-hidden"
+                >
+                  <span className="absolute top-4 right-5 text-4xl font-extrabold text-slate-800/40 font-mono select-none">
+                    0{idx + 1}
+                  </span>
+                  <h4 className="text-base font-bold text-cyan-300 mb-2 font-mono">
+                    {item.title}
+                  </h4>
+                  <p className="text-slate-400 text-sm leading-relaxed relative z-10">
+                    {item.text}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 

@@ -1,135 +1,81 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
 import Image from 'next/image'
-import { gsap } from '@/lib/gsap'
+import { FiAward, FiArrowUpRight } from 'react-icons/fi'
 import profile from '@/data/profile.json'
-import styles from '@/styles/sections/AchievementsSection.module.css'
 
 export default function AchievementsSection() {
-  const sectionRef = useRef(null)
-  const contentRef = useRef(null)
-  const cardsRef = useRef([])
-
-  useEffect(() => {
-    const section = sectionRef.current
-    if (!section) return
-
-    const scroller = document.querySelector('main')
-    if (!scroller) return
-
-    let isActive = false
-    let tl = null
-
-    function playAnim() {
-      if (tl) tl.kill()
-      tl = gsap.timeline()
-      
-      // Reset state
-      gsap.set(contentRef.current, { opacity: 0, y: 30 })
-      cardsRef.current.forEach(card => {
-        if (card) gsap.set(card, { opacity: 0, y: 50 })
-      })
-      
-      // Animate in
-      tl.to(contentRef.current, {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: 'power3.out'
-      })
-      
-      cardsRef.current.forEach((card, i) => {
-        if (card) {
-          tl.to(card, {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            ease: 'power3.out'
-          }, `-=0.5`) // overlap
-        }
-      })
-    }
-
-    function onScroll() {
-      const inRange = Math.abs(scroller.scrollTop - section.offsetTop) < window.innerHeight * 0.5
-      if (inRange && !isActive) {
-        isActive = true
-        playAnim()
-      } else if (!inRange && isActive) {
-        isActive = false
-        // Fade out slightly when leaving
-        gsap.to([contentRef.current, ...cardsRef.current.filter(Boolean)], { 
-          opacity: 0, 
-          y: 20, 
-          duration: 0.4 
-        })
-      }
-    }
-
-    scroller.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      scroller.removeEventListener('scroll', onScroll)
-      if (tl) tl.kill()
-    }
-  }, [])
-
   if (!profile.achievements || profile.achievements.length === 0) return null
 
   return (
-    <section ref={sectionRef} id="achievements" className={styles.section}>
-      <div className={styles.bgElements}>
-        <div className={styles.glow} />
-      </div>
-      
-      <div className={styles.container}>
-        <div ref={contentRef} className={styles.sectionHeader}>
-          <span className={styles.eyebrow}>Hall of Fame</span>
-          <h2 className={styles.title}>Achievements</h2>
-          <p className={styles.headerDesc}>
-            A showcase of my competitive cybersecurity rankings, CTF podium finishes, and national hackathon achievements.
+    <section id="achievements" className="py-20 md:py-28 border-t border-slate-800/80 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Section Header */}
+        <div className="max-w-3xl mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-xs font-mono text-cyan-400 mb-3">
+            Hall of Fame
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight mb-4">
+            Competitive Rankings &amp; Hackathon Achievements
+          </h2>
+          <p className="text-slate-400 text-base md:text-lg leading-relaxed">
+            National-level hackathons, Capture The Flag (CTF) podium finishes, and global competitive cybersecurity standings.
           </p>
         </div>
 
-        <div className={styles.grid} data-scrollable="true">
-          {profile.achievements.map((item, i) => (
-            <div 
-              key={item.id} 
-              className={styles.card}
-              ref={el => { cardsRef.current[i] = el }}
+        {/* Achievements Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {profile.achievements.map((item) => (
+            <div
+              key={item.id}
+              className="bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 rounded-2xl overflow-hidden p-6 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-cyan-950/20"
             >
               {item.image && (
-                <div className={styles.imageWrapper}>
-                  <Image 
-                    src={item.image} 
-                    alt={item.title} 
-                    fill 
-                    className={styles.image}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden mb-5 bg-slate-950 border border-slate-800">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    className="object-cover object-center"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   />
                 </div>
               )}
-              <div className={styles.cardContent}>
-                <div className={styles.cardHeader}>
-                  <span className={styles.platform}>{item.platform}</span>
-                  {profile.socials.find(s => s.label.toLowerCase() === item.platform.toLowerCase()) && (
-                    <a 
-                      href={profile.socials.find(s => s.label.toLowerCase() === item.platform.toLowerCase()).href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.verifyLink}
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      Verify Page →
-                    </a>
-                  )}
-                </div>
-                <h3 className={styles.cardTitle}>{item.title}</h3>
-                <p className={styles.desc}>{item.desc}</p>
+
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-cyan-950/80 text-cyan-300 border border-cyan-500/30 font-semibold">
+                  {item.platform}
+                </span>
+                <span className="text-xs font-mono text-slate-500">
+                  {item.year}
+                </span>
               </div>
+
+              <h3 className="text-lg font-bold text-slate-100 mb-2.5 flex items-center gap-2">
+                <FiAward className="text-cyan-400 shrink-0" size={18} />
+                <span>{item.title}</span>
+              </h3>
+
+              <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4 flex-grow">
+                {item.desc}
+              </p>
+
+              {profile.socials.find((s) => s.label.toLowerCase() === item.platform.toLowerCase()) && (
+                <a
+                  href={profile.socials.find((s) => s.label.toLowerCase() === item.platform.toLowerCase()).href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:text-cyan-300 mt-auto pt-2"
+                >
+                  <span>Verify Profile</span>
+                  <FiArrowUpRight size={13} />
+                </a>
+              )}
             </div>
           ))}
         </div>
+
       </div>
     </section>
   )

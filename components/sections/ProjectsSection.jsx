@@ -1,199 +1,98 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { FaGithub } from 'react-icons/fa'
-import { gsap, ScrollTrigger } from '@/lib/gsap'
+import { FiArrowUpRight, FiCode } from 'react-icons/fi'
 import profile from '@/data/profile.json'
-import styles from '@/styles/sections/ProjectsSection.module.css'
 
 const PROJECTS = profile.projects
 
 export default function ProjectsSection() {
-  const sectionRef  = useRef(null)
-  const trackRef    = useRef(null)
-  const contentRefs = useRef([])
-  const bgRefs      = useRef([])
-  const counterRef  = useRef(null)
-  const progressRef = useRef(null)
-  const [slideIdx, setSlideIdx] = useState(0)
-
-  useEffect(() => {
-    const section = sectionRef.current
-    const track   = trackRef.current
-    if (!section || !track) return
-
-    const scroller = document.querySelector('main')
-    if (!scroller) return
-    const n = PROJECTS.length
-    contentRefs.current = contentRefs.current.slice(0, n)
-    bgRefs.current      = bgRefs.current.slice(0, n)
-
-    // Slides 2+ hidden initially
-    contentRefs.current.forEach((el, i) => {
-      if (el && i > 0) gsap.set(el, { opacity: 0, y: 30 })
-    })
-
-    const tl = gsap.timeline({ paused: true })
-
-    // Horizontal slide - xPercent is viewport-independent
-    tl.to(track, {
-      xPercent: -((n - 1) / n * 100),
-      ease: 'none',
-      duration: n - 1,
-    }, 0)
-
-    for (let i = 0; i < n - 1; i++) {
-      const curr   = contentRefs.current[i]
-      const next   = contentRefs.current[i + 1]
-      const nextBg = bgRefs.current[i + 1]
-
-      if (curr) {
-        tl.to(curr, {
-          opacity: 0, y: -40, filter: 'blur(6px)',
-          duration: 0.2, ease: 'power2.in',
-        }, i + 0.30)
-      }
-
-      if (nextBg) {
-        tl.fromTo(nextBg,
-          { scale: 1.04 },
-          { scale: 1.0, duration: 1.0, ease: 'power2.out' },
-          i
-        )
-      }
-
-      if (next) {
-        tl.set(next, { opacity: 1, y: 0 }, i + 0.44)
-
-        const meta  = next.querySelector(`.${styles.meta}`)
-        const title = next.querySelector(`.${styles.title}`)
-        const sub   = next.querySelector(`.${styles.subtitle}`)
-        const desc  = next.querySelector(`.${styles.desc}`)
-        const tags  = next.querySelectorAll(`.${styles.tag}`)
-        const btn   = next.querySelector(`.${styles.liveBtn}`)
-
-        if (meta)  tl.fromTo(meta,  { x: -10, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: 'power2.out' }, i + 0.45)
-        if (title) tl.fromTo(title, { opacity: 0, y: 20 },  { opacity: 1, y: 0, duration: 0.45, ease: 'expo.out'   }, i + 0.48)
-        if (sub)   tl.fromTo(sub,   { y: 12, opacity: 0 },  { y: 0, opacity: 1, duration: 0.30, ease: 'power2.out' }, i + 0.54)
-        if (desc)  tl.fromTo(desc,  { y: 10, opacity: 0 },  { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' }, i + 0.58)
-        if (tags.length) {
-          tl.fromTo(tags,  { y: 6, opacity: 0 },  { y: 0, opacity: 1, duration: 0.25, ease: 'power2.out', stagger: 0.03 }, i + 0.65)
-        }
-        if (btn)   tl.fromTo(btn,   { y: 8, opacity: 0 },  { y: 0, opacity: 1, duration: 0.30, ease: 'power2.out' }, i + 0.72)
-      }
-    }
-
-    const st = ScrollTrigger.create({
-      trigger:  section,
-      scroller,
-      start:    'top top',
-      end:      () => `+=${(n - 1) * window.innerHeight}`,
-      onUpdate: (self) => {
-        tl.progress(self.progress)
-
-        const activeIdx = Math.round(self.progress * (n - 1))
-        setSlideIdx(prev => prev !== activeIdx ? activeIdx : prev)
-
-        if (progressRef.current) {
-          gsap.set(progressRef.current, {
-            scaleX: self.progress, transformOrigin: 'left center', overwrite: true,
-          })
-        }
-
-        if (counterRef.current) counterRef.current.textContent = `0${activeIdx + 1}`
-      },
-    })
-
-    return () => st.kill()
-  }, [])
-
   return (
-    <div style={{ height: `${PROJECTS.length * 100}vh` }}>
-      <section ref={sectionRef} className={styles.section}>
-
-        {/* Top bar */}
-        <div className={styles.topBar}>
-          <span className={styles.sectionLabel}>Projects</span>
-          <div className={styles.counter}>
-            <span ref={counterRef} className={styles.cCur}>01</span>
-            <span className={styles.cSep}> / </span>
-            <span className={styles.cTot}>0{PROJECTS.length}</span>
+    <section id="projects" className="py-20 md:py-28 border-t border-slate-800/80 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Section Header */}
+        <div className="max-w-3xl mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-xs font-mono text-cyan-400 mb-3">
+            Featured Projects
           </div>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight mb-4">
+            Security Tooling, AI Threat Defense &amp; Attack Labs
+          </h2>
+          <p className="text-slate-400 text-base md:text-lg leading-relaxed">
+            Hands-on cybersecurity engineering projects spanning deepfake detection, automated penetration testing frameworks, and active directory attack simulations.
+          </p>
         </div>
 
-        {/* Horizontal track */}
-        <div
-          ref={trackRef}
-          className={styles.track}
-          style={{ width: `${PROJECTS.length * 100}vw` }}
-        >
-          {PROJECTS.map((proj, i) => (
-            <div key={proj.id} className={styles.slide}>
-
-              <div
-                ref={el => { bgRefs.current[i] = el }}
-                className={styles.slideBg}
-              >
-                <Image
-                  src={proj.image}
-                  alt={proj.title}
-                  fill
-                  quality={100}
-                  sizes="100vw"
-                  className={styles.slideImg}
-                  priority={i === 0}
-                />
-                <div className={styles.slideOverlayLeft}   aria-hidden />
-                <div className={styles.slideOverlayBottom} aria-hidden />
-                <div className={styles.slideVignette}      aria-hidden />
-              </div>
-
-              <span className={styles.slideNum} aria-hidden>0{i + 1}</span>
-
-              <div
-                ref={el => { contentRefs.current[i] = el }}
-                className={styles.slideContent}
-              >
-                <div className={styles.slideLeft}>
-                  <div className={styles.meta}>
-                    <span className={styles.typeTag}>{proj.type}</span>
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {PROJECTS.map((proj) => (
+            <div
+              key={proj.id}
+              className="bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-cyan-950/20 group"
+            >
+              {/* Image Banner */}
+              <div className="relative w-full aspect-[16/10] bg-slate-950 overflow-hidden border-b border-slate-800">
+                {proj.image ? (
+                  <Image
+                    src={proj.image}
+                    alt={proj.title}
+                    fill
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-slate-700">
+                    <FiCode size={40} />
                   </div>
-                  <h2 className={styles.title}>{proj.title}</h2>
-                  <p  className={styles.subtitle}>{proj.subtitle}</p>
-                  <a
-                    href={proj.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.liveBtn}
-                  >
-                    <FaGithub size={12} aria-hidden="true" />
-                    <span>View on GitHub</span>
-                  </a>
-                </div>
-
-                <div className={styles.slideRight}>
-                  <p className={styles.desc}>{proj.desc}</p>
-                  <div className={styles.stack}>
-                    {proj.tech.map(t => (
-                      <span key={t} className={styles.tag}>{t}</span>
-                    ))}
-                  </div>
+                )}
+                <div className="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] font-mono text-cyan-300 border border-slate-800">
+                  {proj.type}
                 </div>
               </div>
 
+              {/* Card Body */}
+              <div className="p-6 flex flex-col flex-grow">
+                <div className="text-xs text-slate-400 font-mono mb-1.5">
+                  {proj.subtitle}
+                </div>
+                <h3 className="text-xl font-bold text-slate-100 group-hover:text-cyan-400 transition-colors mb-3">
+                  {proj.title}
+                </h3>
+                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6 flex-grow">
+                  {proj.desc}
+                </p>
+
+                {/* Tech Stack Badges */}
+                <div className="flex flex-wrap gap-1.5 mb-6">
+                  {proj.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800/70 text-slate-300 border border-slate-700/60"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                {/* GitHub CTA */}
+                <a
+                  href={proj.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-slate-800/80 hover:bg-cyan-500 hover:text-slate-950 text-slate-200 text-xs font-semibold transition-all duration-200 border border-slate-700/80 hover:border-cyan-400"
+                >
+                  <FaGithub size={14} />
+                  <span>View Repository &amp; Code</span>
+                  <FiArrowUpRight size={13} />
+                </a>
+              </div>
             </div>
           ))}
         </div>
 
-        {/* Progress bar */}
-        <div className={styles.bottomUI}>
-          <div className={styles.progressTrack}>
-            <div ref={progressRef} className={styles.progressBar} />
-          </div>
-        </div>
-
-      </section>
-    </div>
+      </div>
+    </section>
   )
 }
