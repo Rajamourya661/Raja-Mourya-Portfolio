@@ -254,9 +254,14 @@
       "id": 1,
       "title": "Top 1% Worldwide",
       "platform": "TryHackMe",
+      "username": "blackbox273",
+      "score": "90",
+      "league": "Gold",
+      "streak": "42 Days",
+      "events": "1,920+ Events",
       "year": "2026",
       "image": "/assets/Achievements/thm rank photo.png",
-      "desc": "Ranked among the Top 1% of cybersecurity professionals globally. Demonstrated hands-on expertise by successfully completing 125+ advanced attack and defense rooms while earning 15 mastery badges."
+      "desc": "Ranked among the Top 1% of cybersecurity professionals globally on TryHackMe (blackbox273). Achieved a 90 Capability Score, Gold League tier, 42-day highest streak, and over 1,920+ solved attack/defense security events."
     },
     {
       "id": 2,
