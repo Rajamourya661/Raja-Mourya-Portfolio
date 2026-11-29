@@ -6,7 +6,6 @@ import { FiDownload, FiMail } from 'react-icons/fi'
 import profile from '@/data/profile.json'
 
 const NAV_LINKS = [
-  { label: 'Terminal', href: '#terminal' },
   { label: 'Services', href: '#services' },
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
