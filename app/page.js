@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import Navbar from '@/components/ui/Navbar'
 import HeroSection from '@/components/sections/HeroSection'
 import ServicesSection from '@/components/sections/ServicesSection'
+import SampleReportSection from '@/components/sections/SampleReportSection'
 import ProjectsSection from '@/components/sections/ProjectsSection'
 import WorkExperienceSection from '@/components/sections/WorkExperienceSection'
 import AchievementsSection from '@/components/sections/AchievementsSection'
@@ -28,6 +29,7 @@ export default function Home() {
       <main className="flex-grow">
         <HeroSection />
         <ServicesSection />
+        <SampleReportSection />
         <ProjectsSection />
         <WorkExperienceSection />
         <AchievementsSection />
