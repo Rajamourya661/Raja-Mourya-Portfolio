@@ -13,7 +13,7 @@ const SOCIAL_ICON_MAP = {
 
 export default function HeroSection() {
   return (
-    <section id="hero" className="relative pt-32 pb-20 md:pt-44 md:pb-28 overflow-hidden">
+    <section id="hero" className="relative pt-24 pb-8 md:pt-32 md:pb-10 overflow-hidden">
       {/* Background Cyber Glows */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-cyan-600/10 rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
@@ -21,9 +21,9 @@ export default function HeroSection() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
         
         {/* Availability Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-xs font-mono text-cyan-400 mb-8 shadow-lg shadow-cyan-950/20">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-xs font-mono text-cyan-400 mb-6 shadow-lg shadow-cyan-950/20">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>Available Worldwide for Freelance VAPT &amp; Security Audits</span>
+          <span>LIVE SECURITY DASHBOARD · VAPT &amp; DFIR CONSULTANT</span>
           <span className="text-slate-600">|</span>
           <span className="flex items-center gap-1 text-slate-300">
             <FiMapPin size={12} className="text-cyan-400" />

@@ -178,7 +178,7 @@ export default function InteractiveTerminal() {
   }
 
   return (
-    <section id="terminal" className="py-16 md:py-24 border-t border-slate-800/80 bg-slate-950/50 relative">
+    <section id="terminal" className="pt-2 pb-16 md:pt-4 md:pb-20 relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}

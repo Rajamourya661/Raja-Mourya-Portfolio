@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect } from 'react'
 import Navbar from '@/components/ui/Navbar'
 import HeroSection from '@/components/sections/HeroSection'
 import InteractiveTerminal from '@/components/sections/InteractiveTerminal'
@@ -11,6 +12,16 @@ import AboutSection from '@/components/sections/AboutSection'
 import ContactFooterSection from '@/components/sections/ContactFooterSection'
 
 export default function Home() {
+  // Guarantee website always opens at the very top on the Front Dashboard
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual'
+      }
+      window.scrollTo(0, 0)
+    }
+  }, [])
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-cyan-500 selection:text-slate-950">
       <Navbar />
