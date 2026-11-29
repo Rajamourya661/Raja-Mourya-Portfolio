@@ -207,28 +207,52 @@ export default function SampleReportSection() {
                   <FiDownload className="text-cyan-400 group-hover:translate-y-0.5 transition-transform shrink-0" size={16} />
                 </a>
 
-                {/* Secondary Deliverable: Original Lab Writeup PDF */}
+                {/* Secondary Deliverable 1: Burp Suite SQLi Writeup */}
                 <a
                   href="/assets/Burp_Suite_Repeater_Writeup.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-between p-4 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-slate-700 hover:bg-slate-900 transition-all group text-left"
+                  className="w-full flex items-center justify-between p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-slate-700 hover:bg-slate-900 transition-all group text-left mb-2.5"
                 >
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 group-hover:text-cyan-400 transition-colors shrink-0">
-                      <FiExternalLink size={18} />
+                    <div className="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 group-hover:text-cyan-400 transition-colors shrink-0">
+                      <FiExternalLink size={16} />
                     </div>
                     <div>
                       <div className="text-xs font-bold text-slate-200 group-hover:text-cyan-300 transition-colors flex items-center gap-1.5">
-                        Original Technical Lab Writeup
+                        Burp Suite &amp; SQLi Lab Writeup
                         <span className="px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 text-[10px] font-mono">PDF</span>
                       </div>
                       <div className="text-[11px] text-slate-400 mt-0.5">
-                        Raw TryHackMe Burp Repeater Hands-on Walkthrough
+                        6-Page Web Exploitation Walkthrough (Bastion Lab)
                       </div>
                     </div>
                   </div>
-                  <FiDownload className="text-slate-400 group-hover:text-cyan-400 transition-colors shrink-0" size={16} />
+                  <FiDownload className="text-slate-400 group-hover:text-cyan-400 transition-colors shrink-0" size={15} />
+                </a>
+
+                {/* Secondary Deliverable 2: Nmap Live Host Discovery */}
+                <a
+                  href="/assets/Nmap_Live_Host_Discovery_Writeup.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-between p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-slate-700 hover:bg-slate-900 transition-all group text-left"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 group-hover:text-cyan-400 transition-colors shrink-0">
+                      <FiExternalLink size={16} />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-slate-200 group-hover:text-cyan-300 transition-colors flex items-center gap-1.5">
+                        Nmap Live Host Discovery Writeup
+                        <span className="px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 text-[10px] font-mono">PDF</span>
+                      </div>
+                      <div className="text-[11px] text-slate-400 mt-0.5">
+                        7-Page Subnet Recon, ARP/ICMP &amp; TCP/UDP Probes
+                      </div>
+                    </div>
+                  </div>
+                  <FiDownload className="text-slate-400 group-hover:text-cyan-400 transition-colors shrink-0" size={15} />
                 </a>
               </div>
 
