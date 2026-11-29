@@ -207,52 +207,76 @@ export default function SampleReportSection() {
                   <FiDownload className="text-cyan-400 group-hover:translate-y-0.5 transition-transform shrink-0" size={16} />
                 </a>
 
-                {/* Secondary Deliverable 1: Burp Suite SQLi Writeup */}
+                {/* Secondary Deliverable 1: Burp Suite The Basics */}
+                <a
+                  href="/assets/Burp_Suite_The_Basics_Writeup.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-slate-700 hover:bg-slate-900 transition-all group text-left mb-2"
+                >
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 group-hover:text-cyan-400 transition-colors shrink-0">
+                      <FiExternalLink size={15} />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-slate-200 group-hover:text-cyan-300 transition-colors flex items-center gap-1.5">
+                        Burp Suite: The Basics &amp; XSS
+                        <span className="px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 text-[10px] font-mono">PDF</span>
+                      </div>
+                      <div className="text-[11px] text-slate-400">
+                        13-Page Guide: Intercept, Scoping &amp; Reflected XSS
+                      </div>
+                    </div>
+                  </div>
+                  <FiDownload className="text-slate-400 group-hover:text-cyan-400 transition-colors shrink-0" size={14} />
+                </a>
+
+                {/* Secondary Deliverable 2: Burp Suite Repeater SQLi */}
                 <a
                   href="/assets/Burp_Suite_Repeater_Writeup.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-between p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-slate-700 hover:bg-slate-900 transition-all group text-left mb-2.5"
+                  className="w-full flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-slate-700 hover:bg-slate-900 transition-all group text-left mb-2"
                 >
-                  <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 group-hover:text-cyan-400 transition-colors shrink-0">
-                      <FiExternalLink size={16} />
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 group-hover:text-cyan-400 transition-colors shrink-0">
+                      <FiExternalLink size={15} />
                     </div>
                     <div>
                       <div className="text-xs font-bold text-slate-200 group-hover:text-cyan-300 transition-colors flex items-center gap-1.5">
-                        Burp Suite &amp; SQLi Lab Writeup
+                        Burp Repeater &amp; Union SQLi
                         <span className="px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 text-[10px] font-mono">PDF</span>
                       </div>
-                      <div className="text-[11px] text-slate-400 mt-0.5">
-                        6-Page Web Exploitation Walkthrough (Bastion Lab)
+                      <div className="text-[11px] text-slate-400">
+                        6-Page Web Exploitation &amp; CEO Exfiltration
                       </div>
                     </div>
                   </div>
-                  <FiDownload className="text-slate-400 group-hover:text-cyan-400 transition-colors shrink-0" size={15} />
+                  <FiDownload className="text-slate-400 group-hover:text-cyan-400 transition-colors shrink-0" size={14} />
                 </a>
 
-                {/* Secondary Deliverable 2: Nmap Live Host Discovery */}
+                {/* Secondary Deliverable 3: Nmap Live Host Discovery */}
                 <a
                   href="/assets/Nmap_Live_Host_Discovery_Writeup.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-between p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-slate-700 hover:bg-slate-900 transition-all group text-left"
+                  className="w-full flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-slate-700 hover:bg-slate-900 transition-all group text-left"
                 >
-                  <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 group-hover:text-cyan-400 transition-colors shrink-0">
-                      <FiExternalLink size={16} />
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 group-hover:text-cyan-400 transition-colors shrink-0">
+                      <FiExternalLink size={15} />
                     </div>
                     <div>
                       <div className="text-xs font-bold text-slate-200 group-hover:text-cyan-300 transition-colors flex items-center gap-1.5">
-                        Nmap Live Host Discovery Writeup
+                        Nmap Live Host Discovery
                         <span className="px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 text-[10px] font-mono">PDF</span>
                       </div>
-                      <div className="text-[11px] text-slate-400 mt-0.5">
+                      <div className="text-[11px] text-slate-400">
                         7-Page Subnet Recon, ARP/ICMP &amp; TCP/UDP Probes
                       </div>
                     </div>
                   </div>
-                  <FiDownload className="text-slate-400 group-hover:text-cyan-400 transition-colors shrink-0" size={15} />
+                  <FiDownload className="text-slate-400 group-hover:text-cyan-400 transition-colors shrink-0" size={14} />
                 </a>
               </div>
 
