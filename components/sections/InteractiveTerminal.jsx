@@ -8,6 +8,7 @@ const COMMAND_OUTPUTS = {
   help: [
     { type: 'info', text: 'AVAILABLE TERMINAL COMMANDS:' },
     { type: 'cmd', text: '  whoami          Display identity, roles, and current focus' },
+    { type: 'cmd', text: '  services        Show professional VAPT & forensic consulting offerings' },
     { type: 'cmd', text: '  skills          Show technical competencies & tools' },
     { type: 'cmd', text: '  projects        List major cybersecurity projects & labs' },
     { type: 'cmd', text: '  experience      Display career journey & law enforcement cell roles' },
@@ -23,6 +24,19 @@ const COMMAND_OUTPUTS = {
     { type: 'text',      text: `LOCATION: ${profile.location.based} (Availability: ${profile.location.availability})` },
     { type: 'text',      text: `BIO:      ${profile.bio}` },
     { type: 'success',   text: `STATUS:   [● ACTIVE] Open for Freelance VAPT & Incident Investigations` },
+  ],
+  services: [
+    { type: 'highlight', text: '🛡️ SECURITY CONSULTING & AUDIT SERVICES:' },
+    { type: 'success',   text: '1. Web Application & API Penetration Testing' },
+    { type: 'text',      text: '   OWASP Top 10, IDOR, Broken Authentication, Business Logic Flaws.' },
+    { type: 'success',   text: '2. Digital Forensics & Incident Response (DFIR)' },
+    { type: 'text',      text: '   Post-breach triage, memory/disk acquisition, cyber fraud investigation.' },
+    { type: 'success',   text: '3. Active Directory & Network Security Audits' },
+    { type: 'text',      text: '   Internal privilege escalation, BloodHound paths, Kerberoasting simulation.' },
+    { type: 'success',   text: '4. AI & ML Threat Defense' },
+    { type: 'text',      text: '   Deepfake/voice clone detection, model prompt injection hardening.' },
+    { type: 'info',      text: '   Deliverables: Executive Risk Summary + Technical PoC Patches + Free Retest.' },
+    { type: 'link',      text: `   Inquire: mailto:${profile.email}` },
   ],
   skills: [
     { type: 'highlight', text: '[+] OFFENSIVE SECURITY & VAPT' },
@@ -100,7 +114,7 @@ const COMMAND_OUTPUTS = {
   ],
 }
 
-const QUICK_COMMANDS = ['help', 'whoami', 'skills', 'projects', 'stats', 'scan', 'clear']
+const QUICK_COMMANDS = ['help', 'whoami', 'services', 'skills', 'projects', 'stats', 'scan', 'clear']
 
 export default function InteractiveTerminal() {
   const [input, setInput] = useState('')

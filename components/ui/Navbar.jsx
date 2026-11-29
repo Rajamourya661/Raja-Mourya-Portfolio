@@ -7,6 +7,7 @@ import profile from '@/data/profile.json'
 
 const NAV_LINKS = [
   { label: 'Terminal', href: '#terminal' },
+  { label: 'Services', href: '#services' },
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
   { label: 'Achievements', href: '#achievements' },
