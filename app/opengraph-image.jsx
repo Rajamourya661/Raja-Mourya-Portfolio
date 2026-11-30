@@ -13,9 +13,6 @@ export const size = {
 
 export const contentType = 'image/png'
 
-const ACCENT = '#f7931e'
-const photoUrl = `${SITE_URL}/assets/about.png`
-
 export default function Image() {
   return new ImageResponse(
     (
@@ -24,229 +21,218 @@ export default function Image() {
           width: 1200,
           height: 630,
           display: 'flex',
-          background: '#050505',
-          color: 'white',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          background: '#020617',
+          color: '#f8fafc',
           fontFamily: 'sans-serif',
           position: 'relative',
+          padding: '54px 64px',
           overflow: 'hidden',
-          justifyContent: 'space-between',
         }}
       >
-        {/* Glow */}
+        {/* Subtle Cyber Grid Glows */}
         <div
           style={{
             position: 'absolute',
-            right: -120,
-            top: -120,
+            top: -100,
+            right: -100,
             width: 500,
             height: 500,
             borderRadius: 999,
-            background: 'rgba(247,147,30,0.15)',
+            background: 'rgba(6,182,212,0.12)',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            bottom: -100,
+            left: -100,
+            width: 450,
+            height: 450,
+            borderRadius: 999,
+            background: 'rgba(2,132,199,0.10)',
           }}
         />
 
-        {/* LEFT CONTENT */}
+        {/* TOP STATUS ROW */}
         <div
           style={{
-            flex: 1,
-            padding: '70px 60px',
             display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            zIndex: 10,
           }}
         >
-          {/* TOP LABEL */}
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
-              marginBottom: 24,
+              gap: 10,
+              padding: '8px 18px',
+              borderRadius: 999,
+              background: 'rgba(6,182,212,0.10)',
+              border: '1px solid rgba(6,182,212,0.35)',
+              fontSize: 14,
+              fontWeight: 700,
+              color: '#38bdf8',
+              letterSpacing: 1.5,
+              textTransform: 'uppercase',
             }}
           >
             <div
               style={{
-                width: 10,
-                height: 10,
+                width: 8,
+                height: 8,
                 borderRadius: 999,
-                background: ACCENT,
-                marginRight: 12,
+                background: '#34d399',
               }}
             />
-
-            <span
-              style={{
-                color: ACCENT,
-                fontSize: 18,
-                fontWeight: 700,
-                letterSpacing: 4,
-                textTransform: 'uppercase',
-              }}
-            >
-              {profile.roles.short.toUpperCase()}
-            </span>
+            <span>VAPT &amp; Digital Forensics Consultant</span>
           </div>
 
-          {/* NAME */}
+          <div
+            style={{
+              fontSize: 14,
+              color: '#94a3b8',
+              letterSpacing: 1,
+              fontWeight: 600,
+            }}
+          >
+            CONFIDENTIAL SECURITY DELIVERABLES
+          </div>
+        </div>
+
+        {/* MIDDLE HERO CONTENT */}
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            zIndex: 10,
+            marginTop: 20,
+            marginBottom: 20,
+          }}
+        >
+          <div
+            style={{
+              fontSize: 68,
+              fontWeight: 900,
+              letterSpacing: -2,
+              lineHeight: 1.1,
+              color: '#ffffff',
+            }}
+          >
+            Raja Babulal Mourya
+          </div>
+
+          <div
+            style={{
+              fontSize: 26,
+              fontWeight: 700,
+              color: '#38bdf8',
+              marginTop: 10,
+              letterSpacing: -0.5,
+            }}
+          >
+            Offensive Security, Web VAPT &amp; Threat Defense Specialist
+          </div>
+
+          <div
+            style={{
+              fontSize: 18,
+              color: '#94a3b8',
+              marginTop: 12,
+              maxWidth: 900,
+              lineHeight: 1.5,
+            }}
+          >
+            Experienced in practical law enforcement engagements with Vadodara Cyber Cell and Thane Cyber Crime. Proven manual exploitation (OWASP Top 10, SQLi, BAC) and developer remediation blueprints.
+          </div>
+        </div>
+
+        {/* PILLARS & CREDENTIALS ROW */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 16,
+            zIndex: 10,
+          }}
+        >
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
-              lineHeight: 0.88,
-              marginBottom: 24,
+              padding: '12px 20px',
+              borderRadius: 14,
+              background: 'rgba(15,23,42,0.85)',
+              border: '1px solid rgba(6,182,212,0.3)',
             }}
           >
-            <span
-              style={{
-                fontSize: 92,
-                fontWeight: 900,
-                letterSpacing: -4,
-              }}
-            >
-              {profile.name.first.toUpperCase()}
-            </span>
-
-            <span
-              style={{
-                fontSize: 92,
-                fontWeight: 900,
-                color: '#2d2d2d',
-                letterSpacing: -4,
-              }}
-            >
-              {profile.name.last.toUpperCase()}
-            </span>
+            <span style={{ fontSize: 20, fontWeight: 800, color: '#38bdf8' }}>Top 1% Global</span>
+            <span style={{ fontSize: 12, color: '#64748b', textTransform: 'uppercase' }}>TryHackMe (@blackbox273)</span>
           </div>
 
-          {/* DESCRIPTION */}
-          <div
-            style={{
-              fontSize: 24,
-              lineHeight: 1.5,
-              color: '#9d9d9d',
-              maxWidth: 540,
-              marginBottom: 34,
-            }}
-          >
-            {profile.tagline}
-          </div>
-
-          {/* TAGS */}
           <div
             style={{
               display: 'flex',
-              gap: 12,
-              marginBottom: 36,
-              flexWrap: 'wrap',
+              flexDirection: 'column',
+              padding: '12px 20px',
+              borderRadius: 14,
+              background: 'rgba(15,23,42,0.85)',
+              border: '1px solid rgba(148,163,184,0.2)',
             }}
           >
-            {profile.skills.slice(0, 4).map((tag) => (
-              <div
-                key={tag}
-                style={{
-                  padding: '10px 18px',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  borderRadius: 999,
-                  color: ACCENT,
-                  fontSize: 14,
-                  fontWeight: 700,
-                  display: 'flex',
-                }}
-              >
-                {tag}
-              </div>
-            ))}
+            <span style={{ fontSize: 20, fontWeight: 800, color: '#f1f5f9' }}>Cyber Cell Alum</span>
+            <span style={{ fontSize: 12, color: '#64748b', textTransform: 'uppercase' }}>Vadodara &amp; Thane Police</span>
           </div>
 
-          {/* STATS */}
           <div
             style={{
               display: 'flex',
-              gap: 32,
+              flexDirection: 'column',
+              padding: '12px 20px',
+              borderRadius: 14,
+              background: 'rgba(15,23,42,0.85)',
+              border: '1px solid rgba(148,163,184,0.2)',
             }}
           >
-            {[
-              [profile.stats[0].value, profile.stats[0].label],
-              [profile.stats[1].value, profile.stats[1].label],
-              ['VAPT+DFIR', 'Specialist'],
-            ].map(([value, label]) => (
-              <div
-                key={label}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: 34,
-                    fontWeight: 900,
-                    color: 'white',
-                  }}
-                >
-                  {value}
-                </span>
+            <span style={{ fontSize: 20, fontWeight: 800, color: '#f1f5f9' }}>CEH · BJA · CNSP</span>
+            <span style={{ fontSize: 12, color: '#64748b', textTransform: 'uppercase' }}>Certified Professional</span>
+          </div>
 
-                <span
-                  style={{
-                    fontSize: 14,
-                    color: '#7a7a7a',
-                    textTransform: 'uppercase',
-                    letterSpacing: 1,
-                  }}
-                >
-                  {label}
-                </span>
-              </div>
-            ))}
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              padding: '12px 20px',
+              borderRadius: 14,
+              background: 'rgba(15,23,42,0.85)',
+              border: '1px solid rgba(52,211,153,0.3)',
+            }}
+          >
+            <span style={{ fontSize: 20, fontWeight: 800, color: '#34d399' }}>Sample VAPT Report</span>
+            <span style={{ fontSize: 12, color: '#64748b', textTransform: 'uppercase' }}>Verified PoCs Available</span>
           </div>
         </div>
 
-        {/* RIGHT SIDE */}
+        {/* BOTTOM DOMAIN BAR */}
         <div
           style={{
-            width: 420,
-            height: 630,
             display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'center',
-            overflow: 'hidden',
-            position: 'relative',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingTop: 16,
+            borderTop: '1px solid rgba(30,41,59,0.9)',
+            fontSize: 15,
+            color: '#64748b',
+            zIndex: 10,
           }}
         >
-          {/* IMAGE */}
-          <img
-            src={photoUrl}
-            width={420}
-            height={630}
-            alt={profile.name.full}
-            style={{
-              objectFit: 'cover',
-            }}
-          />
-
-          {/* OVERLAY */}
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background:
-                'linear-gradient(to left, transparent, rgba(5,5,5,0.9))',
-            }}
-          />
-        </div>
-
-        {/* FOOTER URL */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 36,
-            left: 60,
-            fontSize: 16,
-            color: '#5f5f5f',
-            letterSpacing: 2,
-          }}
-        >
-          {SITE_URL.replace('https://', '')}
+          <span style={{ color: '#38bdf8', fontWeight: 700, letterSpacing: 1 }}>
+            rajamourya.vercel.app
+          </span>
+          <span>Zero False Positives · Strict NDA Supported · Free Retest Included</span>
         </div>
       </div>
     ),

@@ -10,6 +10,7 @@ import WorkExperienceSection from '@/components/sections/WorkExperienceSection'
 import AchievementsSection from '@/components/sections/AchievementsSection'
 import CertificationsSection from '@/components/sections/CertificationsSection'
 import AboutSection from '@/components/sections/AboutSection'
+import FAQSection from '@/components/sections/FAQSection'
 import ContactFooterSection from '@/components/sections/ContactFooterSection'
 
 export default function Home() {
@@ -35,6 +36,7 @@ export default function Home() {
         <AchievementsSection />
         <CertificationsSection />
         <AboutSection />
+        <FAQSection />
       </main>
       <ContactFooterSection />
     </div>
