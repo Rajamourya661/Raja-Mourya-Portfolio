@@ -1,0 +1,13 @@
+# Security Policy & Vulnerability Disclosure
+# RFC 9116: https://www.rfc-editor.org/rfc/rfc9116
+
+Contact: mailto:rajamourya915@gmail.com
+Preferred-Languages: en, hi
+Canonical: https://rajamourya.vercel.app/.well-known/security.txt
+Policy: https://rajamourya.vercel.app/#faq
+Acknowledgements: https://rajamourya.vercel.app/#achievements
+
+# Professional Engagement & Deliverables
+Hiring: https://rajamourya.vercel.app/#services
+Sample-Report: https://rajamourya.vercel.app/#sample-report
+TryHackMe: https://tryhackme.com/p/blackbox273
