@@ -1,11 +1,11 @@
 {
-  "name": "cinematic-portfolio",
-  "version": "0.1.0",
+  "name": "raja-mourya-portfolio",
+  "version": "1.0.0",
   "private": true,
   "author": {
-    "name": "Vaibhav Khushalani",
-    "email": "vaibhavkhush124@gmail.com",
-    "url": "https://github.com/VaibhavKhushalani"
+    "name": "Raja Babulal Mourya",
+    "email": "rajamourya915@gmail.com",
+    "url": "https://github.com/Rajamourya661"
   },
   "scripts": {
     "dev": "next dev",

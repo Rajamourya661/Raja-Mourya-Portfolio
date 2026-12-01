@@ -1,14 +1,14 @@
 {
-  "name": "Vaibhav Khushalani",
-  "short_name": "Vaibhav",
-  "description": "Full Stack Developer Portfolio",
+  "name": "Raja Babulal Mourya | Cybersecurity & DFIR Consultant",
+  "short_name": "Raja Mourya",
+  "description": "Cybersecurity & Digital Forensics professional specializing in VAPT, DFIR, and web application security.",
   "dir": "auto",
   "lang": "en-US",
   "display": "standalone",
   "orientation": "any",
   "start_url": "/",
-  "background_color": "#fff",
-  "theme_color": "#fff",
+  "background_color": "#020617",
+  "theme_color": "#020617",
   "icons": [
     {
       "src": "/favicons/android-chrome-192x192.png",

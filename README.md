@@ -1,26 +1,24 @@
-# Cinematic Portfolio
+# Raja Babulal Mourya — Cybersecurity & DFIR Portfolio
 
-A high-performance personal portfolio built with Next.js 16, GSAP, Three.js, and CSS Modules. Designed to be forked and used as your own.
+A fast, cyber-themed personal portfolio and consulting hub built with Next.js 16 and Tailwind CSS v4.
 
-
-
-If this helped you, consider leaving a ⭐ on GitHub.
+Live URL: [https://rajamourya.vercel.app/](https://rajamourya.vercel.app/)
 
 ## Stack
 
-| Layer      | Technology                                       |
-| ---------- | ------------------------------------------------ |
-| Framework  | Next.js 16.2 (App Router, React Compiler)        |
-| Animations | GSAP 3 + Three.js                                |
-| Styling    | CSS Modules + Tailwind v4 (tokens only)          |
-| Icons      | react-icons                                      |
-| Fonts      | Geist, Baloo 2, Dancing Script (via next/font)   |
+| Layer      | Technology                               |
+| ---------- | ---------------------------------------- |
+| Framework  | Next.js 16.2 (App Router, React 19)      |
+| Styling    | Tailwind CSS v4                          |
+| Icons      | react-icons                              |
+| Fonts      | Geist & Geist Mono (via `next/font`)     |
+| Analytics  | Vercel Web Analytics                     |
 
 ## Getting Started
 
 ```bash
-git clone https://github.com/rajamourya661i/cinematic-portfolio.git
-cd cinematic-portfolio
+git clone https://github.com/Rajamourya661/Raja-Mourya-Portfolio.git
+cd Raja-Mourya-Portfolio
 npm install
 npm run dev
 ```
@@ -34,63 +32,15 @@ npm run build
 npm start
 ```
 
-## Making It Yours
+## Key Sections
 
-All personal information lives in `data/profile.json`. Open that file and update the following:
-
-| Field            | What it controls                                    |
-| ---------------- | --------------------------------------------------- |
-| `name`           | Your full name, shown across all sections           |
-| `email`          | Contact email used in footer and CTA buttons        |
-| `tagline`        | One-line professional tagline shown in the hero     |
-| `description`    | Short description shown in footer and meta tags     |
-| `roles`          | Your role title and detailed specializations        |
-| `location`       | Country and availability (e.g. India, Worldwide)    |
-| `bio`            | Long-form bio shown in the About section            |
-| `stats`          | Key numbers: years of experience, projects, etc.    |
-| `skills`         | Skills shown in the scrolling marquee               |
-| `experience`     | Work history with company, role, bullets, and stack |
-| `projects`       | Project cards with title, description, and links    |
-| `publications`   | Blog posts or articles you have written             |
-| `socials`        | Social profile links (GitHub, LinkedIn, etc.)       |
-
-Website copy that is not personal data (section taglines, CTA text, footer phrases) lives in `data/content.json`. You can leave these as-is or update them to match your tone.
-
-To update colors, open `app/globals.css` and edit the tokens under `:root`. The main ones are `--accent`, `--hero-start`, `--hero-mid`, `--hero-end`, and `--text-primary`.
-
-Update your site URL in `lib/siteConfig.js` before deploying.
-
-## Assets
-
-Replace the files in `public/assets/` with your own:
-
-| File                   | Used in                   | Description                            |
-| ---------------------- | ------------------------- | -------------------------------------- |
-| `about-me.mp4`         | Video Intro               | Full-screen intro video (ambient + main)|
-| `hero.png`             | Hero Section              | Your portrait photo                    |
-| `about.webp`           | About Section, OG Image   | Secondary photo used in about and SEO  |
-| `work-experience.webp` | Work Experience           | Background image for experience section|
-| `footer.png`           | Footer Section            | Image that transitions into the footer |
-| `footer-mobile.webp`   | Footer Section (mobile)   | Static background image for mobile     |
-| `footer-video.mp4`     | Footer Section (desktop)  | Looping background video for footer    |
-| `project-*.png`        | Projects Section          | One image per project in profile.json  |
-
-## Deployment
-
-Connect the repository to [Vercel](https://vercel.com) and it deploys automatically with zero configuration.
-
-Alternatively:
-
-```bash
-npm i -g vercel
-vercel
-```
-
-## License
-
-MIT. Free to fork, adapt, and use as your own portfolio.
+- **Hero & Command Center:** Direct CV download, sample VAPT deliverable link, and verified cybersecurity metrics.
+- **Services & Methodology:** Web VAPT, DFIR, Active Directory Audits, and AI Threat Defense offerings.
+- **Sample VAPT Report & Lab Deliverables:** Sanitized corporate VAPT report PDF alongside verified TryHackMe technical writeups.
+- **Projects & Experience:** KAVACH AI Pro, AI Bug Hunter Pro, Active Directory Security Lab, Vadodara Cyber Cell, and Thane Cyber Crime Police Station.
+- **Client FAQ & Direct Inquiry Form:** Transparent scope assurance, 1-click copy email, and direct inquiry submission.
 
 ## Author
 
-**Raja mourya** — Full Stack Engineer & AI Builder
-
+**Raja Babulal Mourya** — Cybersecurity & Digital Forensics (VAPT / DFIR) Consultant  
+Email: `rajamourya915@gmail.com` · GitHub: [@Rajamourya661](https://github.com/Rajamourya661) · TryHackMe: [@blackbox273](https://tryhackme.com/p/blackbox273)
