@@ -48,12 +48,12 @@ export default function CertificationsSection() {
                   </div>
 
                   <a
-                    href={paper.link}
+                    href={paper.verifyUrl || paper.link}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition-colors"
                   >
-                    <span>Read Paper</span>
+                    <span>{paper.verifyUrl ? 'Read Paper' : 'Journal Portal'}</span>
                     <FiArrowUpRight size={14} />
                   </a>
                 </div>
@@ -100,14 +100,14 @@ export default function CertificationsSection() {
                   {cert.desc}
                 </p>
 
-                {cert.link && (
+                {(cert.verifyUrl || cert.link) && (
                   <a
-                    href={cert.link}
+                    href={cert.verifyUrl || cert.link}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-400 hover:text-cyan-300 mt-auto pt-2"
                   >
-                    <span>Verification Link</span>
+                    <span>{cert.verifyUrl ? 'Verify Credential' : 'Official Program'}</span>
                     <FiArrowUpRight size={13} />
                   </a>
                 )}

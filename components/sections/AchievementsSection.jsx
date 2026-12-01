@@ -111,7 +111,8 @@ export default function AchievementsSection() {
                 rel="noopener noreferrer"
                 className="block hover:scale-105 transition-transform duration-300 shadow-xl rounded-lg overflow-hidden border border-slate-800 hover:border-cyan-500/50"
               >
-                {/* TryHackMe officially hosts public badges for user profiles on S3 */}
+                {/* TryHackMe officially hosts dynamic badges for user profiles on S3 */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="https://tryhackme-badges.s3.amazonaws.com/blackbox273.png"
                   alt="TryHackMe blackbox273 badge"

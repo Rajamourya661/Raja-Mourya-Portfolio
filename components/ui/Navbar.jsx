@@ -33,9 +33,12 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    setTime(getIST())
+    const initialTimer = setTimeout(() => setTime(getIST()), 0)
     const id = setInterval(() => setTime(getIST()), 1000)
-    return () => clearInterval(id)
+    return () => {
+      clearTimeout(initialTimer)
+      clearInterval(id)
+    }
   }, [])
 
   useEffect(() => {
