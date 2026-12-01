@@ -7,11 +7,11 @@ import profile from '@/data/profile.json'
 
 const NAV_LINKS = [
   { label: 'Services', href: '#services' },
-  { label: 'Sample Report', href: '#sample-report' },
+  { label: 'VAPT Report', href: '#sample-report' },
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
   { label: 'Achievements', href: '#achievements' },
-  { label: 'Certifications', href: '#certifications' },
+  { label: 'Certs', href: '#certifications' },
   { label: 'Skills', href: '#about' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
@@ -74,13 +74,13 @@ export default function Navbar() {
           </div>
         </a>
 
-        {/* Center Nav Links - Desktop */}
-        <nav className="hidden md:flex items-center gap-1 bg-slate-900/60 border border-slate-800/80 rounded-full px-4 py-1.5 backdrop-blur-sm">
+        {/* Center Nav Links - Desktop (lg+) */}
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-slate-900/60 border border-slate-800/80 rounded-full px-3 xl:px-4 py-1.5 backdrop-blur-sm">
           {NAV_LINKS.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="text-xs font-medium text-slate-300 hover:text-cyan-400 px-3 py-1.5 rounded-full hover:bg-slate-800/50 transition-colors"
+              className="text-xs font-medium text-slate-300 hover:text-cyan-400 px-2.5 xl:px-3 py-1.5 rounded-full hover:bg-slate-800/50 transition-colors whitespace-nowrap"
             >
               {link.label}
             </a>
@@ -88,8 +88,8 @@ export default function Navbar() {
         </nav>
 
         {/* Right Actions */}
-        <div className="hidden lg:flex items-center gap-3">
-          <span className="text-[11px] font-mono text-slate-400 bg-slate-900/80 px-2.5 py-1 rounded-md border border-slate-800">
+        <div className="hidden xl:flex items-center gap-3">
+          <span className="text-[11px] font-mono text-slate-400 bg-slate-900/80 px-2.5 py-1 rounded-md border border-slate-800 whitespace-nowrap">
             IST {time}
           </span>
 
@@ -97,7 +97,7 @@ export default function Navbar() {
             href="/assets/Raja_Mourya_Cybersecurity_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full border border-cyan-500/30 text-cyan-300 hover:bg-cyan-950/50 hover:border-cyan-400 transition-all"
+            className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full border border-cyan-500/30 text-cyan-300 hover:bg-cyan-950/50 hover:border-cyan-400 transition-all whitespace-nowrap"
           >
             <FiDownload size={13} />
             CV
@@ -105,26 +105,26 @@ export default function Navbar() {
 
           <a
             href={`mailto:${profile.email}`}
-            className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full bg-cyan-500 text-slate-950 hover:bg-cyan-400 hover:shadow-[0_0_15px_rgba(6,182,212,0.4)] transition-all"
+            className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full bg-cyan-500 text-slate-950 hover:bg-cyan-400 hover:shadow-[0_0_15px_rgba(6,182,212,0.4)] transition-all whitespace-nowrap"
           >
             <FiMail size={13} />
             Email
           </a>
         </div>
 
-        {/* Hamburger Mobile */}
+        {/* Hamburger Mobile & Tablet (< lg) */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-slate-300 hover:text-cyan-400 p-2 focus:outline-none"
+          className="lg:hidden text-slate-300 hover:text-cyan-400 p-2 focus:outline-none cursor-pointer"
           aria-label="Toggle menu"
         >
           {menuOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
         </button>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Drawer */}
       {menuOpen && (
-        <div className="md:hidden bg-slate-950/95 border-b border-slate-800 px-6 py-6 flex flex-col gap-4 backdrop-blur-xl animate-in slide-in-from-top-2 duration-200">
+        <div className="lg:hidden bg-slate-950/95 border-b border-slate-800 px-6 py-6 flex flex-col gap-4 backdrop-blur-xl animate-in slide-in-from-top-2 duration-200">
           <div className="flex flex-col gap-2">
             {NAV_LINKS.map((link) => (
               <a

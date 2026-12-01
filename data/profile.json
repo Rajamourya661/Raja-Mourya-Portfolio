@@ -36,9 +36,10 @@
     }
   ],
   "stats": [
-    { "value": "Top 1%",  "label": "TryHackMe Global" },
-    { "value": "Top 3%", "label": "HackTheBox Global" },
-    { "value": "Freelance", "label": "VAPT Consultant" }
+    { "value": "Top 1%",     "label": "TryHackMe Global",      "accent": "cyan" },
+    { "value": "Top 3%",     "label": "HackTheBox Global",     "accent": "cyan" },
+    { "value": "Finalist",   "label": "India Innovates 2026",  "accent": "emerald" },
+    { "value": "Cyber Cell", "label": "Gov & Law Enforcement", "accent": "sky" }
   ],
   "skills": [
     "VAPT Specialist",

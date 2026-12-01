@@ -11,6 +11,12 @@ const SOCIAL_ICON_MAP = {
   HackTheBox: FiShield,
 }
 
+const STAT_ACCENT_CLASSES = {
+  cyan: 'text-cyan-400',
+  emerald: 'text-emerald-400',
+  sky: 'text-sky-400',
+}
+
 export default function HeroSection() {
   return (
     <section id="hero" className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
@@ -107,27 +113,19 @@ export default function HeroSection() {
           })}
         </div>
 
-        {/* Key Metrics / Highlights Bar */}
+        {/* Key Metrics / Highlights Bar (synced from profile.json) */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl">
-          <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 text-center backdrop-blur-sm hover:border-cyan-500/30 transition-all">
-            <div className="text-2xl sm:text-3xl font-extrabold text-cyan-400 mb-1">Top 1%</div>
-            <div className="text-xs text-slate-400 font-mono">TryHackMe Global</div>
-          </div>
-
-          <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 text-center backdrop-blur-sm hover:border-cyan-500/30 transition-all">
-            <div className="text-2xl sm:text-3xl font-extrabold text-cyan-400 mb-1">Top 3%</div>
-            <div className="text-xs text-slate-400 font-mono">HackTheBox Global</div>
-          </div>
-
-          <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 text-center backdrop-blur-sm hover:border-cyan-500/30 transition-all">
-            <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400 mb-1">Finalist</div>
-            <div className="text-xs text-slate-400 font-mono">India Innovates 2026</div>
-          </div>
-
-          <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 text-center backdrop-blur-sm hover:border-cyan-500/30 transition-all">
-            <div className="text-2xl sm:text-3xl font-extrabold text-sky-400 mb-1">Cyber Cell</div>
-            <div className="text-xs text-slate-400 font-mono">Gov &amp; Law Enforcement</div>
-          </div>
+          {profile.stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 text-center backdrop-blur-sm hover:border-cyan-500/30 transition-all"
+            >
+              <div className={`text-2xl sm:text-3xl font-extrabold mb-1 ${STAT_ACCENT_CLASSES[stat.accent] || 'text-cyan-400'}`}>
+                {stat.value}
+              </div>
+              <div className="text-xs text-slate-400 font-mono">{stat.label}</div>
+            </div>
+          ))}
         </div>
 
       </div>
