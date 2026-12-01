@@ -25,6 +25,8 @@ const SOCIAL_ICONS = {
   HackTheBox: FiShield,
 }
 
+const WEB3FORMS_ACCESS_KEY = 'f42e798d-f660-4275-b00d-afca7de9f66a'
+
 const ENGAGEMENT_TYPES = [
   'Web Application / API VAPT',
   'Digital Forensics / DFIR Investigation',
@@ -113,23 +115,27 @@ export default function ContactFooterSection() {
     setErrorMsg('')
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Portfolio Security Inquiry: ${formData.service} (${formData.name})`,
+          from_name: formData.name,
           name: formData.name,
           email: formData.email,
+          replyto: formData.email,
           engagement_type: formData.service,
           message: formData.message,
-          _subject: `Portfolio Security Inquiry: ${formData.service} (${formData.name})`,
+          botcheck: false,
         }),
       })
 
       const data = await response.json()
-      if (response.ok && (data.success === 'true' || data.success === true)) {
+      if (response.ok && data.success) {
         setStatus('success')
         setFormData({
           name: '',
@@ -139,7 +145,7 @@ export default function ContactFooterSection() {
           _gotcha: '',
         })
       } else {
-        throw new Error(data.message || 'Direct email relay needs 1-time activation or is temporarily busy.')
+        throw new Error(data.message || 'Direct email relay is temporarily unavailable.')
       }
     } catch (err) {
       setStatus('error')
