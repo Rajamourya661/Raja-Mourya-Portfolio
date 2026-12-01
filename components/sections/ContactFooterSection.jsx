@@ -36,8 +36,9 @@ const ENGAGEMENT_TYPES = [
 export default function ContactFooterSection() {
   const year = new Date().getFullYear()
 
-  // Copy email state
+  // Copy email state & inquiry fallback copy state
   const [copied, setCopied] = useState(false)
+  const [copiedInquiry, setCopiedInquiry] = useState(false)
 
   // Contact form state
   const [formData, setFormData] = useState({
@@ -72,12 +73,30 @@ export default function ContactFooterSection() {
     }
   }
 
+  const buildFormattedInquiry = () => {
+    return `Name / Organization: ${formData.name}\nReply Email: ${formData.email}\nEngagement Type: ${formData.service}\n\nDetails:\n${formData.message}`
+  }
+
   const buildMailtoHref = () => {
     const subject = encodeURIComponent(`[Security Inquiry] ${formData.service} - ${formData.name || 'Client'}`)
-    const body = encodeURIComponent(
-      `Name / Organization: ${formData.name}\nReply Email: ${formData.email}\nEngagement Type: ${formData.service}\n\nDetails:\n${formData.message}`
-    )
+    const body = encodeURIComponent(buildFormattedInquiry())
     return `mailto:${profile.email}?subject=${subject}&body=${body}`
+  }
+
+  const buildGmailHref = () => {
+    const subject = encodeURIComponent(`[Security Inquiry] ${formData.service} - ${formData.name || 'Client'}`)
+    const body = encodeURIComponent(buildFormattedInquiry())
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${subject}&body=${body}`
+  }
+
+  const handleCopyInquiry = async () => {
+    try {
+      await navigator.clipboard.writeText(buildFormattedInquiry())
+      setCopiedInquiry(true)
+      setTimeout(() => setCopiedInquiry(false), 2500)
+    } catch {
+      // ignore clipboard restriction
+    }
   }
 
   const handleSubmit = async (e) => {
@@ -106,7 +125,6 @@ export default function ContactFooterSection() {
           engagement_type: formData.service,
           message: formData.message,
           _subject: `Portfolio Security Inquiry: ${formData.service} (${formData.name})`,
-          _template: 'table',
         }),
       })
 
@@ -121,12 +139,14 @@ export default function ContactFooterSection() {
           _gotcha: '',
         })
       } else {
-        throw new Error(data.message || 'Unable to submit form directly.')
+        throw new Error(data.message || 'Direct email relay needs 1-time activation or is temporarily busy.')
       }
-    } catch {
+    } catch (err) {
       setStatus('error')
       setErrorMsg(
-        'Direct submission was blocked or needs one-time activation. Please use the pre-filled email button or copy the email address.'
+        err?.message && !err.message.toLowerCase().includes('failed to fetch')
+          ? `${err.message} Send via Gmail, Mail App, or copy your message below:`
+          : 'Direct relay unavailable right now. Please send directly via Gmail, your Mail App, or copy your inquiry below:'
       )
     }
   }
@@ -340,18 +360,37 @@ export default function ContactFooterSection() {
                   </div>
 
                   {status === 'error' && (
-                    <div className="p-3 rounded-xl bg-rose-950/30 border border-rose-500/40 text-xs text-rose-300 flex flex-col gap-2">
+                    <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/40 text-xs text-amber-200 flex flex-col gap-3">
                       <div className="flex items-start gap-2">
-                        <FiAlertCircle className="shrink-0 mt-0.5 text-rose-400" size={15} />
+                        <FiAlertCircle className="shrink-0 mt-0.5 text-amber-400" size={15} />
                         <span>{errorMsg}</span>
                       </div>
-                      <a
-                        href={buildMailtoHref()}
-                        className="inline-flex items-center gap-1.5 text-cyan-300 hover:text-cyan-200 font-semibold underline ml-5"
-                      >
-                        <FiExternalLink size={13} />
-                        Click here to send via your default mail app instead
-                      </a>
+                      <div className="flex flex-wrap items-center gap-2 ml-5">
+                        <a
+                          href={buildGmailHref()}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-200 font-semibold transition-colors"
+                        >
+                          <FiExternalLink size={13} />
+                          <span>Send via Gmail</span>
+                        </a>
+                        <a
+                          href={buildMailtoHref()}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold transition-colors"
+                        >
+                          <FiMail size={13} />
+                          <span>Open Mail App</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={handleCopyInquiry}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold transition-colors cursor-pointer"
+                        >
+                          {copiedInquiry ? <FiCheck size={13} className="text-emerald-400" /> : <FiCopy size={13} />}
+                          <span>{copiedInquiry ? 'Copied Message!' : 'Copy Message'}</span>
+                        </button>
+                      </div>
                     </div>
                   )}
 
