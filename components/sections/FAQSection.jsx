@@ -157,7 +157,7 @@ export default function FAQSection() {
           </div>
 
           <a
-            href={`mailto:${profile.email}?subject=Inquiry:%20Custom%20Security%20Assessment%20Scope`}
+            href="#contact"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs hover:bg-cyan-400 hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all shrink-0"
           >
             <FiMail size={15} />
