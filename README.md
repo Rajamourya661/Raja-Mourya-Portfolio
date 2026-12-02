@@ -34,11 +34,10 @@ npm start
 
 ## Key Sections
 
-- **Hero & Command Center:** Direct CV download, sample VAPT deliverable link, and verified cybersecurity metrics.
-- **Services & Methodology:** Web VAPT, DFIR, Active Directory Audits, and AI Threat Defense offerings.
-- **Sample VAPT Report & Lab Deliverables:** Sanitized corporate VAPT report PDF alongside verified TryHackMe technical writeups.
+- **Hero & Command Center:** Direct CV download, contact links, and verified cybersecurity metrics from `data/profile.json`.
 - **Projects & Experience:** KAVACH AI Pro, AI Bug Hunter Pro, Active Directory Security Lab, Vadodara Cyber Cell, and Thane Cyber Crime Police Station.
-- **Client FAQ & Direct Inquiry Form:** Transparent scope assurance, 1-click copy email, and direct inquiry submission.
+- **Achievements & Certifications:** TryHackMe Top 1% (`@blackbox273`), CTF podium finishes, CEH, BJA, CNSP, and published research.
+- **Skills & Direct Inquiry:** Core technical arsenal, security methodology, 1-click copy email, and Web3Forms contact form.
 
 ## Author
 

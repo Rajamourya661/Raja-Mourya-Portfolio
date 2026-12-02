@@ -4,10 +4,10 @@
 Contact: mailto:rajamourya915@gmail.com
 Preferred-Languages: en, hi
 Canonical: https://rajamourya.vercel.app/.well-known/security.txt
-Policy: https://rajamourya.vercel.app/#faq
+Policy: https://rajamourya.vercel.app/#contact
 Acknowledgements: https://rajamourya.vercel.app/#achievements
 
-# Professional Engagement & Deliverables
-Hiring: https://rajamourya.vercel.app/#services
-Sample-Report: https://rajamourya.vercel.app/#sample-report
+# Professional Links
+Hiring: https://rajamourya.vercel.app/#experience
+Projects: https://rajamourya.vercel.app/#projects
 TryHackMe: https://tryhackme.com/p/blackbox273

@@ -3,14 +3,11 @@
 import { useEffect } from 'react'
 import Navbar from '@/components/ui/Navbar'
 import HeroSection from '@/components/sections/HeroSection'
-import ServicesSection from '@/components/sections/ServicesSection'
-import SampleReportSection from '@/components/sections/SampleReportSection'
 import ProjectsSection from '@/components/sections/ProjectsSection'
 import WorkExperienceSection from '@/components/sections/WorkExperienceSection'
 import AchievementsSection from '@/components/sections/AchievementsSection'
 import CertificationsSection from '@/components/sections/CertificationsSection'
 import AboutSection from '@/components/sections/AboutSection'
-import FAQSection from '@/components/sections/FAQSection'
 import ContactFooterSection from '@/components/sections/ContactFooterSection'
 
 export default function Home() {
@@ -56,7 +53,7 @@ export default function Home() {
         'color: #f1f5f9; font-family: monospace;'
       )
       console.log(
-        '%c[+] HIRING / ENGAGEMENT INQUIRIES:%c\n    ✉️ Direct Email: rajamourya915@gmail.com\n    🌐 Deliverables & PoCs: https://rajamourya.vercel.app/#sample-report',
+        '%c[+] HIRING / ENGAGEMENT INQUIRIES:%c\n    ✉️ Direct Email: rajamourya915@gmail.com\n    🌐 Projects & Labs: https://rajamourya.vercel.app/#projects',
         'color: #38bdf8; font-weight: bold; font-family: monospace;',
         'color: #94a3b8; font-family: monospace;'
       )
@@ -68,14 +65,11 @@ export default function Home() {
       <Navbar />
       <main className="flex-grow">
         <HeroSection />
-        <ServicesSection />
-        <SampleReportSection />
         <ProjectsSection />
         <WorkExperienceSection />
         <AchievementsSection />
         <CertificationsSection />
         <AboutSection />
-        <FAQSection />
       </main>
       <ContactFooterSection />
     </div>

@@ -211,8 +211,8 @@ export default function Image() {
               border: '1px solid rgba(52,211,153,0.3)',
             }}
           >
-            <span style={{ fontSize: 20, fontWeight: 800, color: '#34d399' }}>Sample VAPT Report</span>
-            <span style={{ fontSize: 12, color: '#64748b', textTransform: 'uppercase' }}>Verified PoCs Available</span>
+            <span style={{ fontSize: 20, fontWeight: 800, color: '#34d399' }}>India Innovates</span>
+            <span style={{ fontSize: 12, color: '#64748b', textTransform: 'uppercase' }}>2026 National Finalist</span>
           </div>
         </div>
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
-import { FiArrowUpRight, FiTarget, FiShield, FiDownload, FiMail, FiMapPin, FiAward, FiCheckCircle, FiFileText } from 'react-icons/fi'
+import { FiArrowUpRight, FiTarget, FiShield, FiDownload, FiMail, FiMapPin } from 'react-icons/fi'
 import profile from '@/data/profile.json'
 
 const SOCIAL_ICON_MAP = {
@@ -60,25 +60,17 @@ export default function HeroSection() {
         {/* Primary CTA Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
           <a
-            href="#sample-report"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 hover:shadow-[0_0_25px_rgba(6,182,212,0.4)] transition-all"
-          >
-            <FiFileText size={16} />
-            Sample VAPT Report
-          </a>
-
-          <a
             href="#projects"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-500/50 text-slate-200 font-semibold text-sm hover:bg-slate-800 transition-all shadow-md"
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 hover:shadow-[0_0_25px_rgba(6,182,212,0.4)] transition-all"
           >
             View Projects &amp; Labs
-            <FiArrowUpRight size={15} />
+            <FiArrowUpRight size={16} />
           </a>
 
           <a
             href="/assets/Raja_Mourya_Cybersecurity_Resume.pdf"
             download="Raja_Mourya_Cybersecurity_Resume.pdf"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-500/50 text-slate-200 font-semibold text-sm hover:bg-slate-800 transition-all shadow-md"
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-500/50 text-slate-200 font-semibold text-sm hover:bg-slate-800 transition-all shadow-md"
           >
             <FiDownload size={15} />
             Download Resume (CV)
@@ -86,10 +78,10 @@ export default function HeroSection() {
 
           <a
             href="#contact"
-            className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-slate-300 hover:text-cyan-400 font-semibold text-sm transition-colors border border-slate-800 hover:border-slate-700 bg-slate-950/60"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-slate-300 hover:text-cyan-400 font-semibold text-sm transition-colors border border-slate-800 hover:border-slate-700 bg-slate-950/60"
           >
             <FiMail size={15} />
-            Contact
+            Get in Touch
           </a>
         </div>
 
