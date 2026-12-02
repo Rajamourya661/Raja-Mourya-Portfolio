@@ -37,7 +37,7 @@ npm start
 - **Hero & Command Center:** Direct CV download, contact links, and verified cybersecurity metrics from `data/profile.json`.
 - **Projects & Experience:** KAVACH AI Pro, AI Bug Hunter Pro, Active Directory Security Lab, Vadodara Cyber Cell, and Thane Cyber Crime Police Station.
 - **Achievements & Certifications:** TryHackMe Top 1% (`@blackbox273`), CTF podium finishes, CEH, BJA, CNSP, and published research.
-- **Skills & Direct Inquiry:** Core technical arsenal, security methodology, 1-click copy email, and Web3Forms contact form.
+- **Skills & Contact:** Core technical arsenal, security methodology, 1-click copy email, and direct Gmail/CV links.
 
 ## Author
 
